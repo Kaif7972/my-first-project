@@ -1,0 +1,632 @@
+:root {
+    --bg-color: #0d0d12;
+    --text-primary: #ffffff;
+    --text-secondary: #a0a0ab;
+    --card-bg: rgba(255, 255, 255, 0.03);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --accent-glow: rgba(120, 119, 198, 0.4);
+
+    --ig-gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    --yt-color: #FF0000;
+    --x-color: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+    cursor: none;
+    /* Hide default for custom cursor */
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom Cursor */
+.cursor-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--text-primary);
+}
+
+.cursor-outline {
+    width: 40px;
+    height: 40px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+.cursor-dot,
+.cursor-outline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    position: relative;
+    /* Removed overflow-x: hidden so falling memes on the edges don't get clipped */
+    background-image:
+        radial-gradient(circle at 15% 50%, rgba(200, 0, 50, 0.25) 0%, transparent 50%),
+        radial-gradient(circle at 85% 30%, rgba(120, 0, 180, 0.2) 0%, transparent 50%);
+}
+
+#particles-js {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.side-meme-faah {
+    left: 40%;
+    top: -100px;
+    width: 90px;
+    opacity: 0.9;
+    z-index: 10;
+    animation: fallFaaah 15s ease-in infinite 5s;
+}
+
+/* Floating Navigation Bar */
+.floating-nav {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(20, 20, 30, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 40px;
+    padding: 0.8rem 1.5rem;
+    display: flex;
+    gap: 2rem;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+}
+
+.nav-item {
+    color: var(--text-secondary);
+    font-size: 1.5rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-item:hover {
+    color: var(--text-primary);
+    transform: translateY(-3px);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+/* Tooltip */
+.tooltip::before {
+    content: attr(data-tooltip);
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.8);
+    background: var(--text-primary);
+    color: var(--bg-color);
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    white-space: nowrap;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.tooltip::after {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 6px;
+    border-style: solid;
+    border-color: var(--text-primary) transparent transparent transparent;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.tooltip:hover::before,
+.tooltip:hover::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) scale(1);
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    padding: 3rem 1.5rem;
+    z-index: 1;
+    animation: fadeIn 1s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Designer Top Badge */
+.top-designer-container {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.designer-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.8rem 1.8rem;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+    color: var(--text-primary);
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.designer-badge:hover {
+    transform: translateY(-3px) scale(1.05) !important;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.08));
+    border-color: rgba(255, 255, 255, 0.4);
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.1);
+}
+
+.badge-icon {
+    font-size: 1.5rem;
+    margin-right: 0.8rem;
+    color: #ffd700;
+}
+
+/* Animations */
+.float-anim {
+    animation: floatAnim 4s ease-in-out infinite;
+}
+
+@keyframes floatAnim {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}
+
+.pulse-anim {
+    animation: iconPulse 2s infinite alternate;
+}
+
+@keyframes iconPulse {
+    0% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 5px rgba(255, 215, 0, 0.4));
+    }
+
+    100% {
+        transform: scale(1.1);
+        filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.8));
+    }
+}
+
+.avatar-pulse {
+    animation: avatarPulseAnim 3s ease-in-out infinite alternate;
+}
+
+@keyframes avatarPulseAnim {
+    0% {
+        box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+        transform: scale(1);
+    }
+
+    100% {
+        box-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+        transform: scale(1.03);
+    }
+}
+
+/* Header */
+.profile-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.avatar-container {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 1.5rem;
+}
+
+.text-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 2px solid var(--card-border);
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--bg-color);
+    background: linear-gradient(135deg, #ffffff 0%, #a0a0ab 100%);
+    box-shadow: 0 10px 30px rgba(255, 255, 255, 0.1);
+    letter-spacing: -2px;
+}
+
+.avatar-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--ig-gradient);
+    filter: blur(20px);
+    opacity: 0.6;
+    z-index: 1;
+    animation: pulseGlow 4s infinite alternate;
+}
+
+.logo-crown {
+    position: absolute;
+    top: -15px;
+    right: -10px;
+    font-size: 2.5rem;
+    color: #ffdf00;
+    z-index: 10;
+    transform: rotate(20deg);
+    /* Tighter, more realistic 3D Extrusion Effect */
+    text-shadow:
+        0px 1px 0px #d4af37,
+        0px 2px 0px #b8860b,
+        0px 3px 0px #a0522d,
+        0px 4px 0px #8b4513,
+        0px 5px 2px rgba(0, 0, 0, 0.5),
+        0px 7px 5px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes pulseGlow {
+    from {
+        opacity: 0.4;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    to {
+        opacity: 0.8;
+        transform: translate(-50%, -50%) scale(1.1);
+    }
+}
+
+.name {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    margin-bottom: 0.5rem;
+    background: linear-gradient(135deg, #fff 0%, #a0a0ab 50%, #ffffff 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shineText 4s linear infinite;
+}
+
+@keyframes shineText {
+    to {
+        background-position: 200% center;
+    }
+}
+
+.bio {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    font-weight: 300;
+}
+
+/* Links Section */
+.links-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 3.5rem;
+}
+
+.social-link {
+    display: flex;
+    align-items: center;
+    padding: 1.2rem 1.5rem;
+    background: radial-gradient(800px circle at var(--mouse-x, 0) var(--mouse-y, 0),
+            rgba(255, 255, 255, 0.08),
+            transparent 40%), var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    text-decoration: none;
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    animation: linkFloat 3.5s ease-in-out infinite;
+}
+
+.social-link:nth-child(even) {
+    animation-delay: -1.75s;
+}
+
+@keyframes linkFloat {
+
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+.social-link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+}
+
+.social-link:hover {
+    animation: none;
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.social-link:hover::before {
+    transform: translateX(100%);
+}
+
+.link-icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.social-link:hover .link-icon {
+    transform: scale(1.15);
+}
+
+/* Specific Link Colors on Hover */
+.social-link.instagram:hover {
+    border-color: #e6683c;
+    box-shadow: 0 10px 20px rgba(230, 104, 60, 0.15);
+}
+
+.social-link.instagram:hover .link-icon {
+    color: #e6683c;
+}
+
+.social-link.youtube:hover {
+    border-color: var(--yt-color);
+    box-shadow: 0 10px 20px rgba(255, 0, 0, 0.15);
+}
+
+.social-link.youtube:hover .link-icon {
+    color: var(--yt-color);
+}
+
+.social-link.x-twitter:hover {
+    border-color: var(--x-color);
+    box-shadow: 0 10px 20px rgba(255, 255, 255, 0.1);
+}
+
+.link-text {
+    flex-grow: 1;
+    text-align: center;
+    transform: translateX(-12px);
+    letter-spacing: 0.02em;
+}
+
+/* Shayari Section */
+.shayari-section {
+    margin-bottom: 3.5rem;
+}
+
+.shayari-card {
+    background: radial-gradient(800px circle at var(--mouse-x, 0) var(--mouse-y, 0),
+            rgba(255, 255, 255, 0.08),
+            transparent 40%), var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 2rem 1.5rem;
+    position: relative;
+    backdrop-filter: blur(10px);
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.shayari-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.quote-icon {
+    font-size: 1.5rem;
+    color: rgba(255, 255, 255, 0.2);
+    position: absolute;
+}
+
+.quote-icon:not(.right) {
+    top: 1rem;
+    left: 1rem;
+}
+
+.quote-icon.right {
+    bottom: 1rem;
+    right: 1rem;
+}
+
+.shayari-text {
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: var(--text-primary);
+    font-style: italic;
+    font-weight: 300;
+    margin: 1rem 1.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+/* Meme Background */
+.meme-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.meme-gif {
+    position: absolute;
+    opacity: 0.15;
+    transition: opacity 0.3s ease;
+    filter: drop-shadow(0 0 10px rgba(200, 0, 50, 0.4));
+    mix-blend-mode: screen;
+}
+
+.meme-1 {
+    width: 150px;
+    top: 10%;
+    left: -200px;
+    animation: driftRight 20s linear infinite;
+}
+
+.meme-2 {
+    width: 250px;
+    bottom: -300px;
+    right: 15%;
+    animation: driftUp 25s linear infinite 5s;
+    opacity: 0.1;
+}
+
+.meme-3 {
+    width: 300px;
+    top: 40%;
+    right: -350px;
+    animation: driftLeft 15s linear infinite 2s;
+}
+
+.meme-4 {
+    width: 120px;
+    bottom: 10%;
+    left: -150px;
+    animation: driftRightDiagonal 18s linear infinite 8s;
+}
+
+.meme-5 {
+    width: 100px;
+    top: -150px;
+    left: 40%;
+    animation: driftDown 22s linear infinite 4s;
+}
+
+@keyframes driftRight {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(120vw);
+    }
+}
+
+@keyframes driftLeft {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-120vw);
+    }
+}
+
+@keyframes driftUp {
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(-120vh);
+    }
+}
+
+@keyframes driftDown {
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(120vh);
+    }
+}
+
+@keyframes driftRightDiagonal {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    100% {
+        transform: translate(120vw, -50vh) rotate(360deg);
+    }
+}

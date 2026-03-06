@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarim's Hub | Connect</title>
+    <meta name="description" content="Central hub for social media links, content, and live stats.">
+    <!-- Modern Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Inter:wght@400;500&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" data-cursor-dot></div>
+    <div class="cursor-outline" data-cursor-outline></div>
+
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <!-- Trending Memes Background -->
+    <div class="meme-background">
+        <img src="https://media.tenor.com/E-12vH4iig4AAAAj/maxwell-cat.gif" class="meme-gif meme-1" alt="Maxwell">
+        <img src="https://media.tenor.com/Fw8b9l0b_O0AAAAj/gigachad-chad.gif" class="meme-gif meme-2" alt="Gigachad">
+        <img src="https://media.tenor.com/N74hBqEmsG8AAAAj/jdm-drift.gif" class="meme-gif meme-3" alt="Drift">
+        <img src="https://media.tenor.com/yF-4zD7A4WwAAAAj/doge.gif" class="meme-gif meme-4" alt="Doge">
+        <img src="https://media.tenor.com/bTofDvaXQfAAAAAj/pop-cat-pop-cat-click.gif" class="meme-gif meme-5"
+            alt="Pop Cat">
+    </div>
+
+    <main class="container">
+        <!-- Prominent Designer Link -->
+        <div class="top-designer-container fade-in">
+            <a href="https://www.instagram.com/dark_king_7860/?hl=en" class="designer-badge float-anim" target="_blank"
+                rel="noopener">
+                <i class="fa-solid fa-crown badge-icon pulse-anim"></i>
+                <span style="font-size: 1.3rem;">Designer & Dev: <strong>Kaif Shaikh</strong></span>
+            </a>
+        </div>
+
+        <header class="profile-section fade-in delay-1" id="top">
+            <div class="avatar-container float-anim">
+                <i class="fa-solid fa-crown logo-crown pulse-anim"></i>
+                <div class="text-avatar avatar-pulse" id="profileImage">SK</div>
+                <div class="status-indicator"></div>
+            </div>
+            <h1 class="name">Sarim Kazi</h1>
+            <p class="bio">Creator, Tech Enthusiast & Editor</p>
+        </header>
+
+        <!-- Social Links Section -->
+        <section class="links-section fade-in delay-2" id="links">
+            <a href="https://www.instagram.com/sarim.321_?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+                class="glass-btn social-link instagram" target="_blank" rel="noopener">
+                <div class="btn-content">
+                    <i class="fa-brands fa-instagram icon"></i>
+                    <span>Instagram</span>
+                </div>
+                <i class="fa-solid fa-arrow-right arrow"></i>
+            </a>
+
+            <a href="https://youtube.com/@sarim._yt?si=eY8mNtAG_NQ8EhWd" class="glass-btn social-link youtube"
+                target="_blank" rel="noopener">
+                <div class="btn-content">
+                    <i class="fa-brands fa-youtube icon"></i>
+                    <span>YouTube</span>
+                </div>
+                <i class="fa-solid fa-arrow-right arrow"></i>
+            </a>
+        </section>
+
+        <!-- Daily Shayari Section -->
+        <section class="shayari-section fade-in delay-3" style="position: relative;">
+            <h2 class="section-title">Daily Shayari</h2>
+
+            <div class="glass-card shayari-card">
+                <i class="fa-solid fa-quote-left quote-icon"></i>
+                <p class="shayari-text" id="dailyShayari">Loading today's shayari...</p>
+                <i class="fa-solid fa-quote-right quote-icon right"></i>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="stats-section fade-in delay-4" id="stats">
+            <div class="glass-panel stats-panel">
+                <div class="stat-item">
+                    <i class="fa-solid fa-eye stat-icon pulse"></i>
+                    <div class="stat-info">
+                        <span class="stat-value counter" data-target="15248">0</span>
+                        <span class="stat-label">Total Views</span>
+                    </div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <i class="fa-solid fa-users stat-icon pulse" style="animation-delay: 1s;"></i>
+                    <div class="stat-info">
+                        <span class="stat-value counter" data-target="8642">0</span>
+                        <span class="stat-label">Community</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Sarim Kazi. Designed & Developed by <a href="https://www.instagram.com/dark_king_7860/?hl=en"
+                    target="_blank" style="text-decoration: none; color: inherit; font-weight: 600;">Kaif Shaikh</a></p>
+        </footer>
+    </main>
+
+    <!-- Floating Navigation Bar -->
+    <nav class="floating-nav fade-in delay-4">
+        <a href="#top" class="nav-item tooltip" data-tooltip="Home">
+            <i class="fa-solid fa-house"></i>
+        </a>
+        <a href="#links" class="nav-item tooltip" data-tooltip="Socials">
+            <i class="fa-solid fa-link"></i>
+        </a>
+        <a href="#stats" class="nav-item tooltip" data-tooltip="Stats">
+            <i class="fa-solid fa-chart-simple"></i>
+        </a>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
